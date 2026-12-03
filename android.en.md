@@ -2,7 +2,7 @@
 
 [繁體中文](/android.zh-Hant) · [简体中文](/android.zh-Hans) · [English](/android.en) · [日本語](/android.ja) · [한국어](/android.ko)
 
-**Last updated: 29 November 2026**
+**Last updated: 3 December 2026**
 **Applies to: Vigatamala for Android**
 
 ---
@@ -322,7 +322,7 @@ Reports we receive are used solely for debugging, are not linked to any other da
 - **Strip** common tracking parameters from URLs, and restore AMP pages to the original page; night mode gives web pages dark colors.
 - **User-Agent**: ordinary web pages get the string of Android's web component with the phone model removed (replaced with “K”, as Chrome does; the Android version is still included); "Request Desktop Site" in the shield menu switches to desktop Chrome's string.
 - **Global Privacy Control**: `navigator.globalPrivacyControl` on the page is true; loads we initiate ourselves (the address bar, bookmarks, links opened from outside the app) carry `Sec-GPC: 1`; this header can't be added to links clicked within a page or to subresources.
-- **HTTPS upgrade**: if a site can't be reached after upgrading, the app asks whether you want to use HTTP instead; once you agree, that site is not upgraded again until you close the app.
+- **HTTPS upgrade**: when an upgraded https connection gets no response at all for 10 seconds (some school and government sites only serve http), the app first sends one short request to the same site over http — `HEAD /`, carrying only the host name and the User-Agent, not the path, query string, or cookies of the page you asked for; this one request is not encrypted — and only if the site answers does it ask whether you want to switch to the unencrypted connection. Once you agree, that site is not upgraded again until you close the app.
 
 All of this happens on your device, and no web content is sent to us. From the shield menu you can adjust these for an individual site: “Block Trackers”, “Remove Leftover Ad Slots”, “Block Malicious Pop-ups and Redirects”, “Auto-Dismiss Cookie Notices”, “Fingerprinting Protection”, “Don’t Open Links in Other Apps”, “Always Use HTTPS”, “Web Page Night Mode”, and “Request Desktop Site”. Global Privacy Control and the User-Agent have no per-site setting.
 

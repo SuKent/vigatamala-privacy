@@ -2,8 +2,8 @@
 
 [繁體中文](/ios.zh-Hant) · [简体中文](/ios.zh-Hans) · [English](/ios.en) · [日本語](/ios.ja) · [한국어](/ios.ko)
 
-**Last updated: 26 November 2026**
-**Applies to: Vigatamala for iOS**
+**Last updated: 3 December 2026**
+**Applies to: Vigatamala for iOS** (for Mac, see [/mac](/mac.en))
 
 ---
 
@@ -60,6 +60,7 @@ Including a few places where we have not done well enough yet.
   you are opening to a server of ours. (iOS's built-in fraudulent website
   warning is separate — see item (6) in section 3 — that is a system-level
   feature; the query goes to Apple, not to us.)
+- **Age range from the App Store (in builds that support this feature).** Where the law requires apps to get an age range from the App Store (for example, California), the app asks iOS for your age range once when it opens (and at most once a day after that). Elsewhere, it asks only when you tap PTT's "我同意，我已年滿十八歲" ("I agree, I am 18 or older") button for an adult board, and iOS first asks whether you want to share. The app gets only a range such as "under 18" or "18 or older", not your birth date, and uses it only on this device to decide whether PTT's adult boards can be viewed (never if you are under 18). It is not saved, not sent to us or anyone else, and not used for advertising or analytics. If you don't share, or iOS doesn't provide one, PTT's age confirmation works as before.
 
 ---
 
