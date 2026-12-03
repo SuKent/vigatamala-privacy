@@ -20,10 +20,10 @@ EasyPrivacy —— Safari content blocker 改作版
   https://easylist.to/easylist/easyprivacy.txt
 
 上游檔頭的著作權通知(逐字保留)
-  Version: 202612022130
+  Version: 202612032134
   Title: EasyPrivacy
-  Last modified: 02 Dec 2026 21:30 UTC
+  Last modified: 03 Dec 2026 21:34 UTC
   Expires: 4 days (update frequency)
-  Commit: 6ba00af60d257fa12b8f7d6ba640e8d5d6242a91
+  Commit: 85947094dcace356eaf7903a95d2b67fd693d678
   Homepage: https://easylist.to/
   Licence: https://easylist.to/pages/licence.html
