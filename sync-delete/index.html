@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vigatamala — 刪除雲端同步資料 / Delete cloud sync data</title>
+  <meta name="description" content="Delete your Vigatamala Browser cloud sync data with your recovery code. 用復原碼刪除 Vigatamala 隱私瀏覽器的雲端同步資料。">
+  <!-- 只連自己與同步伺服器：不載入任何外部的字型、統計或程式（網站經過 Cloudflare 會被插一段統計程式，這一行把它擋掉，同 civil/）。
+       connect-src 只有正式的同步伺服器；本機測試時 Tools/sync-delete-web/check.py 在送出這一頁時換成開發伺服器。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://sync.link2us.link; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app"><p class="loading">Vigatamala</p></div>
+  <noscript><p class="loading">這個網頁需要開啟 JavaScript。This page needs JavaScript turned on.</p></noscript>
+  <script src="strings.js"></script>
+  <script src="recovery.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* 給長輩也看得清楚：字大、按鈕大、按鈕上一定有字，顏色之外也有字說明結果。 */
+:root {
+  color-scheme: light dark;
+  --text: #1c1c1e;
+  --muted: #555;
+  --bg: #fff;
+  --card: #f2f2f7;
+  --danger: #c4161c;
+  --ok: #1b7f3b;
+  --link: #0a58ca;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --text: #f2f2f7; --muted: #b5b5bb; --bg: #000; --card: #1c1c1e; --danger: #ff5a52; --ok: #47c66b; --link: #6ea8fe; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 19px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Hiragino Sans", "Noto Sans CJK TC", "Microsoft JhengHei", "Apple SD Gothic Neo", sans-serif;
+}
+#app { max-width: 720px; margin: 0 auto; padding: 16px 20px 48px; }
+.loading { text-align: center; color: var(--muted); padding: 48px 0; }
+.langs { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 16px; margin-bottom: 8px; }
+.langs .current { font-weight: 600; }
+a { color: var(--link); }
+h1 { font-size: 28px; line-height: 1.3; margin: 12px 0 16px; }
+h2 { font-size: 21px; margin: 32px 0 8px; }
+ul { padding-left: 1.2em; }
+li { margin: 6px 0; }
+.note { background: var(--card); border-radius: 12px; padding: 12px 16px; }
+form, .confirm { background: var(--card); border-radius: 16px; padding: 20px; margin: 24px 0 12px; }
+.label { display: block; font-weight: 700; font-size: 21px; }
+.hint { color: var(--muted); font-size: 17px; margin: 4px 0 12px; }
+textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  overflow-wrap: anywhere;    /* 照連字號換行；整串沒有連字號時才在字中間斷 */
+  font: 600 22px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  padding: 14px 12px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+}
+textarea:focus { outline: 3px solid var(--link); outline-offset: 2px; }
+button {
+  font: inherit;
+  font-weight: 700;
+  min-height: 56px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: 0;
+  cursor: pointer;
+}
+form button { width: 100%; margin-top: 16px; }
+button.danger { background: var(--danger); color: #fff; }
+button.plain { background: transparent; color: var(--text); border: 2px solid var(--muted); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.confirm h2 { margin-top: 0; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.row button { flex: 1 1 180px; }
+.message { min-height: 1.6em; font-weight: 600; margin: 8px 0 0; }
+.message.error { color: var(--danger); }
+.message.ok { color: var(--ok); }
+.footer { color: var(--muted); margin-top: 32px; font-size: 17px; }
+[hidden] { display: none !important; }
+/* 手機寬度：復原碼一行放四組（20 個字），兩行放得下全部 */
+@media (max-width: 480px) {
+  #app { padding: 12px 16px 40px; }
+  form, .confirm { padding: 16px; }
+  textarea { font-size: 19px; letter-spacing: 0; padding: 12px 10px; }
+}
