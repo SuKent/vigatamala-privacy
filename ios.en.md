@@ -2,7 +2,7 @@
 
 [繁體中文](/ios.zh-Hant) · [简体中文](/ios.zh-Hans) · [English](/ios.en) · [日本語](/ios.ja) · [한국어](/ios.ko)
 
-**Last updated: 3 December 2026**
+**Last updated: 14 December 2026**
 **Applies to: Vigatamala for iOS** (for Mac, see [/mac](/mac.en))
 
 ---
@@ -13,7 +13,7 @@
 
 Builds with CISIP integration use our account and subscription server (which records the time and type of each connection for troubleshooting, abuse prevention and usage statistics), and the Weather, Drive Safe, Transit Companion and Calendar widgets use our weather and traffic data service (both in section 3). The app contains no analytics, telemetry, crash
 reporting or advertising components, and no third-party packages of any kind.
-Which sites you visit, what you watch and what you search for stay on the device you use.
+Which sites you visit, what you watch and what you search for stay on the device you use — **unless you turn on Auto Sync**. Then the bookmarks, Reading List, history and passwords you choose are encrypted on your device before they are stored on our sync server, and we cannot open them (see section 3). The website passwords you ask the app to remember (in builds that support this feature) are also stored encrypted on this device, where we cannot get them (see section 2).
 
 The rest of this policy sets out three things: **what actually stays on your
 device**, **where the app connects on its own**, and **how you delete it**.
@@ -61,6 +61,11 @@ Including a few places where we have not done well enough yet.
   warning is separate — see item (6) in section 3 — that is a system-level
   feature; the query goes to Apple, not to us.)
 - **Age range from the App Store (in builds that support this feature).** Where the law requires apps to get an age range from the App Store (for example, California), the app asks iOS for your age range once when it opens (and at most once a day after that). Elsewhere, it asks only when you tap PTT's "我同意，我已年滿十八歲" ("I agree, I am 18 or older") button for an adult board, and iOS first asks whether you want to share. The app gets only a range such as "under 18" or "18 or older", not your birth date, and uses it only on this device to decide whether PTT's adult boards can be viewed (never if you are under 18). It is not saved, not sent to us or anyone else, and not used for advertising or analytics. If you don't share, or iOS doesn't provide one, PTT's age confirmation works as before.
+- **Sync & Transfer (in builds that support this feature).** In Settings → Sync & Transfer you can bring your bookmarks, Reading List (and your history, if you tick it) to your other devices in three ways:
+  **Sync with a Nearby Device** and **Save as File**: the data is encrypted on this device with the code or password you enter and sent straight to another device on the same Wi-Fi, or saved as a file for you. **It does not go through our servers or anyone else's.**
+  **Auto Sync**: the data is encrypted on this device and stored on our sync server (section 3, item (21)); your other devices download and decrypt it. The keys that decrypt it exist only on your devices (and in the recovery code you keep). **We do not have them and cannot read the contents.**
+  Once you have used it, the app also records on the device when each item was changed or deleted (for deleted items, only an identifier — no address or title) so later merges come out right. "Reset Sync Records" clears this.
+- **Saved passwords (in builds that support this feature).** After you sign in on a web page, the app can ask whether to remember that username and password, and fill them in for you on the same website later. They are encrypted and stored only on this device. **They are not sent to us or to any third party.** Filling, showing and exporting them each require iOS Face ID, Touch ID or your device passcode first. They leave this device in only three cases, each of which you have to start yourself: turning on password sync, transferring them to another of your devices, or exporting them to a file (see "Your saved passwords" in section 2 and item (21) in section 3). If you don't want this, turn off "Offer to Save Passwords" in Settings → Passwords.
 
 ---
 
@@ -134,6 +139,71 @@ In builds that support widgets, some widget data is also excluded from backup; t
 | Timetable (in builds that support this feature) | The address and name of the school's timetable page, the class or teacher and term you chose, the downloaded timetable (subjects, class times, the teachers (including their ID numbers in the school's system) or classes and rooms published on the school's page) and when it was downloaded, the class you marked "This Is Mine" in a period, the term for which you tapped "Not Now" when asked about switching classes in a new term, and the address and page title of pages saved as shortcuts. Up to 5 (included in device backups) | Until you delete them | Swipe left on one in the Timetable list (or tap Edit) to delete it. Removing the tile from the start page does not delete this data |
 | RSS Feeds (in builds that support this feature) | The address, website and name of each source, the categories you name and the tab you last chose (included in device backups); the downloaded article titles, links and dates, when each was first seen, whether it's been read, and website icons (not in backups). Up to 50 sources, 200 articles each | Until you remove them | In Sources, tap "⋯" next to a source and choose Remove Source (its articles and icon are deleted with it); use Delete Category for categories. Removing the tile from the start page does not delete this data |
 | Games (in builds that support this feature) | Your name in "Games Settings" (by default "Player" followed by two digits, never the device name), each game's rule settings (set from the top-right of its lobby) and the sound-effects switch (included in device backups). **The scoreboard, games in progress, who is at the table (including names added in the Cup Slide lobby) and bots are not saved** | Until you change them | Change your name in "Games Settings"; no delete control for the rest at present (deleting the app removes it). Removing the tile from the start page does not delete this data |
+| Sync records (in builds that support this feature) | When each bookmark, Reading List item and history entry was changed; deleted items as identifiers only | Deletion markers 400 days | Sync & Transfer → Reset Sync Records |
+| Auto Sync keys and state (in builds that support this feature) | The keys that decrypt your synced data, this device's place (slot) on the server, the names and kinds of devices in your group; keys are in the Keychain (this device only, not synced, not backed up) | Until you turn off Auto Sync | Sync & Transfer → Turn Off Auto Sync |
+| Pages sent from your other devices (in builds that support this feature) | Address, title, which device sent it | 7 days, up to 20; not backed up | Tap Open or Skip on the banner |
+| Recovery code | **Not stored by the app** — only shown so you can write it down or print it | — | — |
+| Your saved passwords (in builds that support this feature) | For each one: the website (for example `https://example.com`), the username, the password, when it was first saved and when the password was last changed; sign-ins saved from a website's pop-up sign-in window also keep the name the server gave. Plus the "Never-Ask Websites" list. All of it is in one encrypted file; the key is in the Keychain (this device only, not synced to iCloud Keychain). The app does **not** record when or how often you use each one | Until you delete them; up to 5,000 sign-ins and 1,000 never-ask websites | Settings → Passwords: swipe left to delete one; "Delete All Passwords" at the bottom deletes them all at once; remove entries one by one under "Never-Ask Websites". Deleting the app deletes the whole encrypted file |
+| The sign-in waiting for your decision (in builds that support this feature) | The website, username and password you just submitted; held in memory only, never written to a file | Until you tap a button, the tab moves to another website or closes, or 3 minutes pass, whichever comes first | Tap ✕ on the banner |
+
+### Your saved passwords (in builds that support this feature)
+
+**When the app reads them, and when it saves them**
+
+- When you submit a sign-in, sign-up or change-password form on a web page, the app reads the username and password you typed into that form, **only to ask you** whether to save or update them. The banner shows the website and the username, never the password.
+- **Nothing is saved unless you tap "Save" or "Update".** Not tapping, tapping ✕, the banner going away by itself and closing the tab all count as saying no; that sign-in stays in memory for 3 minutes at most and is then discarded.
+- If you tap "Never for This Website", the app records only that website and stops asking.
+- In a private tab, or when "Offer to Save Passwords" is off, the app discards the username and password as soon as it reads them. It neither asks nor saves.
+- The app looks only at forms on the tab's own page. A sign-in box embedded in the page by another website is neither read nor filled.
+- For a website's pop-up sign-in window (HTTP Basic authentication), the sign-in is saved only if you turn on "Remember This Username and Password" and the server accepts it. Private tabs have no such option.
+
+**Where they are stored, and who can open them**
+
+- All your sign-ins are stored in one file on this device, and the whole file is encrypted with ChaCha20-Poly1305. The key is generated at random on this device and kept in the Keychain: readable only while the device is unlocked, this device only, not synced to iCloud Keychain. **We do not have the key and never receive the file.**
+- While the app is running, the decrypted contents stay in the app's memory until the app quits. What is stored on the device is always encrypted.
+- The diagnostic log never contains usernames, passwords or which website they belong to.
+- **System backups**: the encrypted file is copied along with your iCloud or computer backup, but the key does not move to another device. So if you restore a backup onto a new iPhone or iPad, the file cannot be opened and the app tells you the passwords on this device can't be read. To take your passwords to a new device, use sync, transfer or export (below).
+- Deleting the app deletes the encrypted file. Apple does not guarantee that the key in the Keychain is removed with it, but without the file the key opens nothing.
+
+**Filling**
+
+- The app lists the accounts saved for this website only after you yourself tap a field in a sign-in form, and fills one only after you choose it and pass Face ID, Touch ID or your device passcode. The app never fills a page as it loads and never taps the sign-in button for you.
+- iOS performs the check. The app never gets your face or fingerprint data, only whether the check passed.
+- Sign-ins are listed only for the same website: one saved for `login.example.com` does not appear on `shop.example.com`. A password saved over an encrypted connection (https) is not filled into an unencrypted page (http).
+- "Other Passwords…" lets you use a password saved for a different website on the current one. You must pass the check before the list appears, and when the two websites differ the app names both and asks you to confirm. The choice is not remembered; you pick again next time.
+- If this device has no screen lock, the feature still works, but anyone holding the device can see your passwords. The Passwords page says so at the top.
+
+**Viewing, changing and deleting**
+
+- Settings → Passwords opens only after the check, and locks again when you leave the app or after 1 minute without activity. There you can search, add a sign-in by hand, change a username or password, and delete.
+- "Delete All Passwords" at the bottom verifies it is you, asks you to confirm, and then deletes every sign-in saved on this device (the "Never-Ask Websites" list is left as it is). While passwords are syncing, they are also deleted on your other devices that sync passwords, and the confirmation says so; when they are not syncing, only this device's copy is deleted.
+- Passwords are shown as dots by default. If you leave the app while this page is open, the preview in the app switcher is covered.
+- When you copy a password, the clipboard contents stay on this device (they are not passed to your other Apple devices through Universal Clipboard) and expire after 60 seconds. During that time other apps on this device can read the clipboard.
+
+**Strong passwords**
+
+- When you sign up or change a password, the app can create a 20-character password for you. It is generated on this device with the system's random number generator and never touches the network.
+
+**Import and export**
+
+- An export is an **unencrypted** CSV file containing every website, username and password you have saved. You must pass the check first, and the app asks you to confirm once more. The file is handed to the iOS save screen and stored where you choose; the app keeps no copy (the temporary file iOS creates to show the save screen is deleted by the app after saving, on cancel, when this page locks and at the next launch). From then on the file is yours to look after, and anyone who gets it can see your passwords.
+- On import, the app reads the CSV file you pick once, keeps no copy and uploads nothing. That file is not encrypted either; delete it when the import is done.
+
+**Taking them to your other devices**
+
+- Each of these has to be turned on by you: "Passwords" in Auto Sync, or "Sync with a Nearby Device" and "Save as File" in Sync & Transfer. Details are in item (21) of section 3.
+
+**What this cannot protect against**
+
+- Once a password is filled into a web page, that page (and any third-party code it loads) can read it, exactly as if you had typed it. If the website's own code is at fault, the app cannot help.
+- A device that already has malware on it, or is jailbroken.
+- You tapping OK in the "Other Passwords…" confirmation and using a password on a different website.
+- Passwords that have already been synced or transferred to another device. We cannot take those back.
+
+**Suggestions from iOS and other password manager apps**
+
+- The suggestions above the keyboard from iOS Passwords or a password manager app you have installed are an iOS feature, not the password store described here; Vigatamala cannot read what they hold. However, after they fill in a form and you submit it, Vigatamala still asks whether to save that sign-in. If you would rather not be asked, tap "Never for This Website" or turn off "Offer to Save Passwords".
+- After you submit a website's pop-up sign-in window, iOS may also ask whether to save that sign-in in its own Passwords. That is an iOS feature and the choice is yours; anything saved there is not in the password store described here, and Vigatamala cannot read it.
 
 **Four things to know:**
 
@@ -353,6 +423,25 @@ When you add one, the app opens the address you entered to check whether it's a 
 **(20) Games → nearby phones that join your table with the room number (in builds that support this feature)**
 Connections happen only after you tap "Host a Table" or "Join", and stop when the table is closed, you leave it, or you close Games; a table is hosted and advertised nearby even when you play only against bots. While the app is in the background, the host stops advertising and resumes when you return; phones already connected keep exchanging data until iOS suspends the app. The connection works as in item (16): the host advertises a service nearby (Bonjour, over the same Wi-Fi network or Apple's peer-to-peer Wi-Fi between devices) under a name made of the game, a version and randomly generated characters, containing neither the device name nor the room number; joining phones find it using the room number you enter and connect directly. **What is sent**: each joining phone sends a random identifier (created when you open Games, never saved), your name from "Games Settings", and each move you make (playing or passing, bidding, moving a piece, voting, auto-play, playing again, and so on); in Cup Slide it also sends the size at which it can draw the counter, that it was tapped while arranging, and the angle, strength and release point of each push; in Tabletop Hockey it also sends your finger's position and speed on the table (up to 60 times a second) and timestamps for clock sync. The host sends the table's player list (names, whether each player is a bot and its level, colors, teams, connection and auto-play status, and so on; in Cup Slide, also the player names added in the lobby), the scoreboard and the state of the game, and each phone receives only what its own seat may see (for example, its own hand or role; cards and roles that the rules reveal at the end are sent to everyone only then); in Cup Slide it also sends how the counter is laid out and the host's clock, and in Tabletop Hockey it sends the positions of the puck and mallets about 60 times a second during a match. In Village and Wolves, while you hold "Hold to Talk" on your turn to speak, your phone also sends what the microphone picks up (compressed on the phone, in pieces of about 0.1 second, relayed by the host to the other phones at the same table and played live; the host relays only the voice of the player whose turn it is; nothing is recorded or kept). The connection is encrypted (TLS) with a key derived from the room number. The room number has only four digits: people who cannot see the host's screen cannot join, but a determined person could still break it, so don't use a name you wouldn't want people nearby to see. These connections **do not go over the internet or through our servers**.
 
+**(21) Auto Sync and "Send to My Devices" → `sync.link2us.link` (our sync server) (in builds that support this feature)**
+Connects only after you turn on Auto Sync: when you turn it on, after your data changes, when the app returns to the foreground, and once a minute while the app is open to check for pages sent from your other devices (the Mac version also syncs every 5 minutes). History is uploaded at most every 15 minutes. No scheduled background connections.
+**What is sent**: each item you chose to sync (bookmarks, Reading List, history if ticked) is encrypted separately on the device with your group key (ChaCha20-Poly1305) and padded to one of a few fixed sizes before it is sent. The kind of data, the address, the title and whether it was added or deleted are all inside the encrypted contents. "Send to My Devices" sends the page's address and title, encrypted the same way, to that device's inbox. Each device has a randomly generated place (slot) and access token on the server, containing no device name, account or identifier; device names are also inside the encrypted contents.
+**When you start a new sync group**, this device proves to the server that it is a genuine copy of the app (App Attest on iOS and Mac, Play Integrity on Android, using a key reserved for sync and not shared with the weather and traffic service). The server only counts how many groups that key started that day; it does not record which key started which group.
+**What we can see**: how many items a group has, which size band each falls into, when each was last changed, how many devices are in the group, and the IP address of each connection. **We cannot see** the contents, the kind of data, addresses, titles or device names. The server keeps no request logs, only daily totals (counts of each kind of request, number of groups, amount of data).
+**How long it is kept**: deleted immediately when you choose "Turn Off Everywhere and Delete Cloud Data"; also deleted after 12 months with no device connecting; copies in the server's backups disappear within 14 days. When something is deleted the server keeps a hash of the group and slot identifiers, the reason and the time (400 days), only so a restore from backup cannot bring deleted data back. Pages sent between your devices stay on the server for at most 7 days and are deleted once received. **How to delete it**: in the app, Settings → Sync & Transfer → Turn Off Everywhere and Delete Cloud Data; if you have removed the app or don't have the phone, enter your recovery code at <https://privacy.link2us.link/sync-delete/>. The recovery code is used only inside your browser: the browser works out this group's location and access token on the server and sends only those two to the sync server.
+**After you remove a device**, it cannot get later changes, but data it has already downloaded stays on it; we cannot take that back. **Only you have the recovery code**: if all your devices are lost and you have no recovery code, the data in the cloud cannot be recovered.
+Connections pass through Cloudflare (our network provider), which can see IP addresses and the requests themselves (paths and headers) in transit, but not the encrypted contents, so it cannot see your bookmarks, addresses or titles.
+
+**Password sync (in builds that support this feature).** The sign-ins and the "Never-Ask Websites" list saved on this device are uploaded, and those on your other devices downloaded, only after you turn on "Passwords" in the Auto Sync list and pass the check on this device. It works the same way as the other synced data: each item is encrypted separately on the device and padded to a fixed size before it is sent, so the server cannot tell which items are passwords or how long a password is. **We do not have the key and cannot open them.** A changed password is queued for the next sync without waiting.
+
+- Before it is turned on, the app lists the other devices in the group and asks you to confirm they are all yours.
+- Letting a new device join, and replacing the recovery code, both require passing the check on the device first. **Any device you let in, and anyone who has the recovery code, can get your synced passwords.**
+- After you remove a device, the passwords it has already downloaded cannot be taken back. If a device is lost, change the passwords of your important websites.
+- When you turn off sync for "Passwords", the app asks whether to delete the passwords in the cloud as well; the ones on this device stay. How long the server keeps data and how long backups last are as described earlier in this item.
+- To remember that you agreed (or declined) to sync passwords on this device, the app stores one record on the device: which group, and whether you agreed or declined. It is not backed up and stops applying when you leave that group.
+
+**Taking passwords with Sync & Transfer (in builds that support this feature).** In the lists for "Sync with a Nearby Device" and "Save as File", "Passwords" is not selected by default, and selecting it requires the check first. When a saved file includes passwords, the file's password must be at least 12 characters. Neither method goes through our servers or anyone else's. "Sync with a Nearby Device" works in both directions: the passwords saved on the other device come across too, so the other device must also pass the check before it starts.
+
 The app makes no other outbound connections.
 
 ---
@@ -380,6 +469,7 @@ The app makes no other outbound connections.
   of private tabs. Leaving the app from an ordinary tab does not cover it — even
   with private tabs still open in the background, the snapshot shows only what is
   on screen, and none of that is private.
+- **The app does not ask to save passwords, and saves none (in builds that support this feature).** Sign-ins you have already saved can still be filled in a private tab, after the same check.
 
 **Actions you take deliberately still leave traces:** adding a bookmark or saving
 to the reading list from a private tab writes that URL into the corresponding
@@ -430,6 +520,7 @@ Vigatamala is a content-blocking browser. To achieve that blocking, we:
 - send a Safari-matching User-Agent string (so that sites do not serve you a
   degraded page because they cannot recognise this browser);
 - if you enable night mode, invert colours on light pages.
+- **Sign-in forms (in builds that support this feature).** On the tab's own page the app looks for sign-in, sign-up and change-password forms. When you submit one it reads the username and password (only to ask whether to save them; see section 2), and after you choose an account and pass the check it puts the username and password into the fields. The app does not submit the form for you and does not touch frames embedded in the page. This code runs in an environment separate from the web page: the page's own code cannot reach it and has no way to ask the app for a password.
 
 **Except for the User-Agent, every one of these can be turned off globally**, and
 most can additionally be turned off per site from the shield menu (blocking,
@@ -462,6 +553,7 @@ plainly:
 - We insert no advertising, affiliate links or sponsored content.
 - We do not track you across apps or websites.
 - We provide no way to download web content (media or files) or save web pages for offline use. Crisis Prep's "Shelter Maps" saves a screenshot of the map as it appeared when you tapped the button (section 2), not the web page itself.
+- We do not send your saved passwords, or anything derived from them, anywhere to check whether they have been leaked, and we do not use them for anything else.
 
 ---
 
