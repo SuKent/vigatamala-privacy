@@ -20,10 +20,10 @@ EasyList —— Safari content blocker 改作版
   https://easylist.to/easylist/easylist.txt
 
 上游檔頭的著作權通知(逐字保留)
-  Version: 202612152120
+  Version: 202612162124
   Title: EasyList
-  Last modified: 15 Dec 2026 21:20 UTC
+  Last modified: 16 Dec 2026 21:24 UTC
   Expires: 4 days (update frequency)
-  Commit: 9cfd4ebf03dbcd95c88d73baf8b7a1ecc68b22f3
+  Commit: 679d829cc6997e913ea3a70626289d684306d7de
   Homepage: https://easylist.to/
   Licence: https://easylist.to/pages/licence.html
