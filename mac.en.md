@@ -106,7 +106,7 @@ Apart from the web pages you browse yourself, the app makes only these connectio
 
 **(20) Games → nearby devices that join your table with the room number**: same as the iPhone version, with connections made as in item (16); because a Mac does not suspend the app, once you open a table it **keeps advertising until you end or leave the table** (including while the app is not in front).
 
-**(22) Games "Let People Who Aren't Nearby Join" relay → `data.link2us.link`**: same as item (22) of the iPhone version (once the host turns the switch on, devices that are not nearby connect to each other through our relay service; what the relay service can see is also the same). The Mac does not suspend the app, so once the host turns the switch on, it keeps accepting new players even while the app is not in front.
+**(22) Games "Let People Who Aren't Nearby Join" relay → `data.link2us.link` (card games and board games; builds that support this feature)**: same as item (22) of the iPhone version (once the host turns the switch on, devices that are not nearby connect to each other through our relay service; what the relay service can see is also the same). The Mac does not suspend the app, so once the host turns the switch on, it keeps accepting new players even while the app is not in front.
 
 Apart from the above, the app makes no other outbound connections.
 
