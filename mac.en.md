@@ -2,7 +2,7 @@
 
 [繁體中文](/mac.zh-Hant) · [简体中文](/mac.zh-Hans) · [English](/mac.en) · [日本語](/mac.ja) · [한국어](/mac.ko)
 
-**Last updated: 3 December 2026**
+**Last updated: 19 December 2026**
 **Applies to: Vigatamala for Mac** (for iPhone and iPad, see [/ios](/ios.en); wherever this page says "same as the iPhone version", that policy applies, with "this device" read as "this Mac")
 
 ---
@@ -105,6 +105,8 @@ Apart from the web pages you browse yourself, the app makes only these connectio
 **(18) Crisis Prep shelter maps**, **(19) Timetable**: same as the iPhone version (the timetable's identifying string is the default macOS gives apps).
 
 **(20) Games → nearby devices that join your table with the room number**: same as the iPhone version, with connections made as in item (16); because a Mac does not suspend the app, once you open a table it **keeps advertising until you end or leave the table** (including while the app is not in front).
+
+**(22) Games "Let People Who Aren't Nearby Join" relay → `data.link2us.link`**: same as item (22) of the iPhone version (once the host turns the switch on, devices that are not nearby connect to each other through our relay service; what the relay service can see is also the same). The Mac does not suspend the app, so once the host turns the switch on, it keeps accepting new players even while the app is not in front.
 
 Apart from the above, the app makes no other outbound connections.
 
