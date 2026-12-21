@@ -7,6 +7,8 @@
 #   Docs/PTT-SITE-COMPAT.md「比對紀錄」也要記）。
 # - ptt/watch/anchors.json：App 用到的站方字串（App repo 的 `compare.py --export-anchors` 產生；App 改了比對的字就更新）。
 # - 只有第 1–3 項（字串、標題頁尾、按鍵表）有差異才開 issue；同一個站方版本只開一次。
+# - 已經有一張還沒關的：第 1–3 項跟上次一樣就不出聲，不一樣就在那一張底下留言（站方幾乎天天有提交，
+#   每個版本都開一張的話，起點還沒往後移的期間會天天一張）。
 name: PTT 站方原始碼比對
 
 on:
@@ -42,6 +44,12 @@ jobs:
           if gh issue list --state all --search "\"${new}\" in:title" --json number --jq 'length' | grep -qv '^0$'; then
             echo "這個版本已經開過 issue"; exit 0
           fi
+          mark="diff:$(sed -n '/^== 1/,/^== 4/p' report.txt | sha256sum | cut -c1-16)"
+          open="$(gh issue list --state open --app github-actions --limit 200 --json number,title \
+            --jq '[.[] | select(.title | startswith("PTT 站方原始碼有變動："))] | max_by(.number) | .number // ""')"
+          if [ -n "$open" ] && gh issue view "$open" --json body,comments --jq '.body, .comments[].body' | grep -qF "$mark"; then
+            echo "跟 #$open 記的一樣，不重複通知"; exit 0
+          fi
           {
             echo "每日比對發現 App 用到的站方字串、標題頁尾或按鍵有變化（起點 \`${base}\`）。"
             echo
@@ -52,5 +60,11 @@ jobs:
             echo '```'
             head -c 60000 report.txt
             echo '```'
+            echo
+            echo "<!-- $mark -->"
           } > body.md
-          gh issue create --title "$title" --body-file body.md
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file body.md
+          else
+            gh issue create --title "$title" --body-file body.md --assignee "${GITHUB_REPOSITORY_OWNER}"
+          fi
