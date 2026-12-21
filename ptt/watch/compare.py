@@ -7,13 +7,13 @@
 而且是一個一個被使用者踩到。這支把那天人工做的比對變成可以重跑的檢查。
 
 用法（要能連 GitHub）：
-    python3 Tools/ptt-compat/compare.py <上次比對的 commit> [<這次的 commit，預設 master>]
+    python3 Tools/ptt-compat/compare.py <上次比對的 commit> [<這次的 commit，預設 main>]
 上次比對到哪一版記在 Docs/PTT-SITE-COMPAT.md 的「比對紀錄」，比完把這次的 commit 寫回去。
 
 規則鏡像（公開 repo、沒有 App 原始碼）每天跑的那一份（Q24）：
-    python3 compare.py <起點> master --anchors anchors.json --exit-code
+    python3 compare.py <起點> main --anchors anchors.json --exit-code
     --anchors：App 用到的站方字串改從清單檔讀（只有字，沒有檔名行號）；
-    --exit-code：第 1–3 項有差異時離開碼 1（給排程判斷要不要開 issue）。
+    --exit-code：第 1–3 項有差異時離開碼 10（給排程判斷要不要開 issue；1 是工具自己出錯）。
 清單檔從這裡產生、放到鏡像的 ptt/watch/anchors.json：
     python3 Tools/ptt-compat/compare.py --export-anchors <輸出檔>
 
@@ -25,7 +25,7 @@
 3. 按鍵：各檔 `cmd_t xxx[]` 按鍵表的「鍵 → 函式「標籤」」，拿掉、改了、新增的列出來（例：選單的 q 變成回上一層）。
    標籤也比，因為改版後的頁尾是用標籤組出來的（「(a)增加看板」）。
 4. 改到的檔與提交清單（給人看要不要再讀 diff）。
-⚠️ 站方正式站跑的版本不一定等於 GitHub 上的 master；比完仍要在實機（或看診斷紀錄的 unexpected）確認。
+⚠️ 站方正式站跑的版本不一定等於 GitHub 上的 main；比完仍要在實機（或看診斷紀錄的 unexpected）確認。
 """
 import io, json, os, re, sys, tarfile, urllib.request
 
@@ -72,6 +72,10 @@ def unescape_big5(text):
                 continue
         i += 1
     return "".join(out)
+
+
+# `--exit-code` 有差異時的離開碼。
+DIFFERENT = 10
 
 
 def resolve(ref):
@@ -168,7 +172,7 @@ def main():
     if not args:
         print(__doc__)
         sys.exit(2)
-    old_ref, new_ref = args[0], (args[1] if len(args) > 1 else "master")
+    old_ref, new_ref = args[0], (args[1] if len(args) > 1 else "main")   # 站方 2026-10 把主分支從 master 改名成 main
     anchors = ([("anchors.json", i + 1, s) for i, s in enumerate(json.load(open(anchors_file, encoding="utf-8")))]
                if anchors_file else app_anchors())
     old_sha, old_date = resolve(old_ref)
@@ -221,8 +225,10 @@ def main():
     touched = sorted(p for p in set(old) | set(new) if old.get(p) != new.get(p))
     print("  " + " ".join(touched) if touched else "  （沒有）")
     print(f"\n比完把 {new_sha} 與日期寫回 Docs/PTT-SITE-COMPAT.md 的「比對紀錄」。")
+    # 有差異用 10，不用 1：Python 自己出錯的離開碼就是 1，每日比對分不出來，
+    # 2026-10-18～12-21 每天都開一張沒有版本的 issue、其實一次都沒比對成功。
     if exit_code and (lost or titles_changed or changed):
-        sys.exit(1)
+        sys.exit(DIFFERENT)
 
 
 if __name__ == "__main__":

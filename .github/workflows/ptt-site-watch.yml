@@ -30,12 +30,13 @@ jobs:
         run: |
           base="$(tr -d '[:space:]' < ptt/watch/baseline.txt)"
           set +e
-          python3 ptt/watch/compare.py "$base" master --anchors ptt/watch/anchors.json --exit-code > report.txt 2>&1
+          python3 ptt/watch/compare.py "$base" main --anchors ptt/watch/anchors.json --exit-code > report.txt 2>&1
           status=$?
           set -e
           cat report.txt
           if [ "$status" -eq 0 ]; then echo "App 用到的字與按鍵沒有變化"; exit 0; fi
-          if [ "$status" -ne 1 ]; then echo "比對失敗（離開碼 $status）"; exit "$status"; fi
+          # 10 = 有差異；其餘（含 Python 出錯的 1）是比對本身失敗 → 這次執行標成失敗、GitHub 寄信，不開 issue。
+          if [ "$status" -ne 10 ]; then echo "比對失敗（離開碼 $status）"; exit "$status"; fi
           new="$(sed -n 's/.*→ 新：\([0-9a-f]*\).*/\1/p' report.txt | head -1)"
           title="PTT 站方原始碼有變動：${new}"
           if gh issue list --state all --search "\"${new}\" in:title" --json number --jq 'length' | grep -qv '^0$'; then
