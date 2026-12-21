@@ -45,8 +45,8 @@ jobs:
             echo "這個版本已經開過 issue"; exit 0
           fi
           mark="diff:$(sed -n '/^== 1/,/^== 4/p' report.txt | sha256sum | cut -c1-16)"
-          open="$(gh issue list --state open --app github-actions --limit 200 --json number,title \
-            --jq '[.[] | select(.title | startswith("PTT 站方原始碼有變動："))] | max_by(.number) | .number // ""')"
+          open="$(gh issue list --state open --limit 300 --json number,title,author \
+            --jq '[.[] | select(.author.login == "app/github-actions") | select(.title | startswith("PTT 站方原始碼有變動："))] | max_by(.number) | .number // ""')"
           if [ -n "$open" ] && gh issue view "$open" --json body,comments --jq '.body, .comments[].body' | grep -qF "$mark"; then
             echo "跟 #$open 記的一樣，不重複通知"; exit 0
           fi

@@ -27,8 +27,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          base="$(gh issue list --state all --app github-actions --limit 200 --json number,title \
-            --jq '[.[] | select(.title | test("^PTT 站方新功能：[0-9a-f]{40}$"))] | max_by(.number) | .title // ""' \
+          base="$(gh issue list --state all --limit 300 --json number,title,author \
+            --jq '[.[] | select(.author.login == "app/github-actions") | select(.title | test("^PTT 站方新功能：[0-9a-f]{40}$"))] | max_by(.number) | .title // ""' \
             | sed 's/^PTT 站方新功能：//')"
           if [ -z "$base" ]; then base="$(tr -d '[:space:]' < ptt/watch/baseline.txt)"; fi
           new="$(gh api repos/ptt/pttbbs/commits/main --jq .sha)"
