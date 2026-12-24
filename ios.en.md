@@ -2,7 +2,7 @@
 
 [繁體中文](/ios.zh-Hant) · [简体中文](/ios.zh-Hans) · [English](/ios.en) · [日本語](/ios.ja) · [한국어](/ios.ko)
 
-**Last updated: 19 December 2026**
+**Last updated: 24 December 2026**
 **Applies to: Vigatamala for iOS** (for Mac, see [/mac](/mac.en))
 
 ---
@@ -500,6 +500,9 @@ Connects only after the host opens a table and **turns on** "Let People Who Aren
 
 **(23) Adding a site's search → that site (in builds that support this feature)**
 When you tap "⋯" → "Add This Site's Search" on a website, Vigatamala reads the search description file the site publishes (only that one file, without cookies) and keeps its name and search address on your device. Search engines you add stay on this device and are not synced. When you search with one, what you type is sent to that search engine, just as if you searched on its website.
+
+**(24) Checking for a new version → Apple's App Store (in builds that support this feature)**
+When the app returns to the foreground (at most once every 4 hours), it asks Apple's App Store which version is currently available. This request sends only the app's identifier and your App Store country or region, with no device or personal identifiers; as with any connection, Apple can see your IP address and the time. When a new version is available, the app tells you, and you decide whether to go to the App Store to update. Which version you were told about, and when, is kept only on this device.
 
 The app makes no other outbound connections.
 
