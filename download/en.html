@@ -8,90 +8,90 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://privacy.link2us.link/download/"><link rel="alternate" hreflang="zh-Hans" href="https://privacy.link2us.link/download/zh-Hans"><link rel="alternate" hreflang="en" href="https://privacy.link2us.link/download/en"><link rel="alternate" hreflang="ja" href="https://privacy.link2us.link/download/ja"><link rel="alternate" hreflang="ko" href="https://privacy.link2us.link/download/ko">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/en.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"VGM Serif";font-weight:700;font-display:swap;src:url("fonts/en.woff2") format("woff2")}</style>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
 <header class="wrap">
-  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="72" height="72">Vigatamala</a>
+  <a class="logo" href="#top"><img src="img/icon.png" alt="" width="180" height="180">Vigatamala</a>
   <nav aria-label="On this page">
-    <a href="#download">Download</a><a href="#changes">What’s new</a><a href="#features">Features</a><a href="#privacy">Privacy</a>
+    <a href="#download">Download</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#changes">What’s new</a>
   </nav>
-  <nav class="langs" aria-label="Language"><a href="./" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="en.html" lang="en" hreflang="en" aria-current=page>English</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a></nav>
+  <details class="langs"><summary aria-label="Language：English">English</summary><div><a href="./" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="ja.html" lang="ja" hreflang="ja">日本語</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
 </header>
 
-<main id="top">
+<main>
 <section class="hero">
   <div class="wrap">
-    <h1>The page, cleaned up <br>before it reaches you.</h1>
-    <div>
-      <p class="lead">Vigatamala is a privacy browser for Mac and Windows. Ad slots, trackers and unwanted redirects are stopped before the page settles whenever possible. Every feature is free. No sign-up.</p>
-      <div class="actions" data-order><div data-os="mac"><a class="button" href="https://apps.apple.com/us/app/id6801748724">Get it from the Mac App Store</a><span class="small"><a href="#changes">Mac 1.8.1</a> · <time datetime="2026-12-23">2026-12-23</time></span></div><div data-os="windows"><span class="button off">Windows version coming soon</span><span class="small">Windows 10 22H2 or later, 64-bit (x64)</span></div></div>
+    <h1><span>The page, cleaned up </span> <span>before it reaches you.</span></h1>
+    <p class="lead">Vigatamala is a privacy browser for Mac and Windows. Ad slots, trackers and unwanted redirects are stopped before the page settles whenever possible. Every feature is free. No sign-up.</p>
+    <div class="get" data-order><div data-os="mac"><a class="btn" href="https://apps.apple.com/us/app/id6801748724">Get it from the Mac App Store</a><small><a href="#changes">Mac 1.8.1</a> · <time datetime="2026-12-23">2026-12-23</time></small></div><div data-os="windows"><span class="btn off">Windows version coming soon</span><small>Windows 10 22H2 or later, 64-bit (x64)</small></div></div>
+    <p class="mob">Phone and tablet<span><a href="https://apps.apple.com/us/app/id6801748724">iPhone and iPad</a><a href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></span></p>
+  </div>
+  <img class="pic" src="img/taiwan.jpg" srcset="img/taiwan-small.jpg 1440w, img/taiwan.jpg 2880w" sizes="(max-width:760px) 770px, 100vw" width="2880" height="1235" fetchpriority="high" alt="Watercolor of a Taiwan blue magpie flying past Yushan, with a sunrise, Taipei 101, the Kaohsiung Music Center, the Danjiang Bridge, Lalu Island on Sun Moon Lake, the National Palace Museum, the Alishan sacred tree and forest train, and lilies, wild strawberries and sunflowers">
+</section>
+
+<section class="pick" id="download">
+  <div class="wrap">
+    <div class="top"><h2 id="choose">Choose your computer</h2><div class="seg" role="radiogroup" aria-labelledby="choose"><label><input type="radio" name="os" value="mac" autocomplete="off" checked>Mac</label><label><input type="radio" name="os" value="windows" autocomplete="off">Windows</label></div></div>
+    <div class="os-mac"><img class="shot" src="img/en/mac.jpg" srcset="img/en/mac-small.jpg 1160w, img/en/mac.jpg 2320w" sizes="(max-width:1200px) calc(100vw - 40px), 1160px" width="2320" height="1450" alt="The Mac start page, with tabs along the top and widgets below"><div class="spec"><dl><div><dt>Version</dt><dd>1.8.1</dd></div><div><dt>Released</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd></div><div><dt>Size</dt><dd>37.3 MB</dd></div><div><dt>Requires</dt><dd>macOS 27 or later, Apple silicon</dd></div><div><dt>Price</dt><dd>Free, no in-app purchases</dd></div></dl><a class="btn" href="https://apps.apple.com/us/app/id6801748724">Get it from the Mac App Store</a></div></div><div class="os-windows"><img class="shot" src="img/en/windows.jpg" width="1440" height="900" alt="A web page open in the Windows version, with tabs in two colored groups"><div class="spec"><dl><div><dt>Requires</dt><dd>Windows 10 22H2 or later, 64-bit (x64)</dd></div><div><dt>Price</dt><dd>Free, no in-app purchases</dd></div></dl><p>In final testing before release. It will be on the Microsoft Store first.</p></div></div>
+  </div>
+</section>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2>Fewer interruptions</h2>
+    <article class="big">
+      <div><h3>Something looks wrong? Let just that site through</h3><p>Click the shield in the address bar to turn off a type of blocking for this site only. Every other site stays as it was.</p><p>Cookie notices and “open in app” walls are closed for you, and “Accept all” is never pressed on your behalf.</p></div>
+      <img class="shot" src="img/en/shield.jpg" width="1440" height="900" loading="lazy" alt="The shield menu in the address bar, listing what is blocked on this site">
+    </article>
+    <div class="two">
+      <article><img class="shot" src="img/en/subpage.jpg" width="1440" height="900" loading="lazy" alt="A newly opened page floating over the original page"><h3>Close it and you’re back where you were</h3><p>A tab the site opens floats over the original page and keeps you signed in. Close it, and the original page hasn’t moved.</p></article>
+      <article><img class="shot" src="img/en/reader.jpg" width="1440" height="900" loading="lazy" alt="The Reader showing an article as one clean column"><h3>Long reads, just the article</h3><p>The Reader sets the article in a single column with adjustable text size. For multi-page articles, one click brings in the next page.</p></article>
     </div>
   </div>
-  <img class="taiwan" src="img/taiwan.jpg" srcset="img/taiwan-small.jpg 1440w, img/taiwan.jpg 2880w" sizes="(max-width:1100px) 100vw, max(1100px, min(100vw, 233vh - 816px))" width="2880" height="1235" fetchpriority="high" alt="Watercolor of a Taiwan blue magpie flying past Yushan, with a sunrise, Taipei 101, the Kaohsiung Music Center, the Danjiang Bridge, Lalu Island on Sun Moon Lake, the National Palace Museum, the Alishan sacred tree and forest train, and lilies, wild strawberries and sunflowers">
 </section>
 
-<section id="download" class="wrap">
-  <h2>Choose your computer</h2>
-  <div class="platforms" data-order><article class="platform" data-os="mac"><img src="img/en/mac.jpg" alt="The Mac start page, with tabs along the top and widgets below"><div><h3>Mac</h3><dl><dt>Version</dt><dd>1.8.1</dd><dt>Released</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd><dt>Size</dt><dd>37.3 MB</dd><dt>Requires</dt><dd>macOS 27 or later, Apple silicon</dd><dt>Price</dt><dd>Free, no in-app purchases</dd></dl><a class="button" href="https://apps.apple.com/us/app/id6801748724">Get it from the Mac App Store</a></div></article><article class="platform" data-os="windows"><img src="img/en/windows.jpg" alt="A web page open in the Windows version, with tabs in two colored groups"><div><h3>Windows</h3><dl><dt>Requires</dt><dd>Windows 10 22H2 or later, 64-bit (x64)</dd><dt>Price</dt><dd>Free, no in-app purchases</dd></dl><p>In final testing before release. It will be on the Microsoft Store first.</p></div></article></div>
+<section class="priv" id="privacy">
+  <div class="wrap">
+    <div><h2>We can’t see what you browse</h2><p class="links"><a href="/mac.en">Mac privacy policy</a><a href="/windows.en">Windows privacy policy</a></p></div>
+    <ul>
+      <li><h3>Your browsing stays yours</h3>We don’t receive your history, searches or bookmarks. In versions with Auto Sync, it is off by default; if you turn it on, data is encrypted on your computer before upload, so we cannot open it.</li>
+      <li><h3>No ads or analytics inside</h3>The app itself shows no ads and doesn’t track how you use it.</li>
+      <li><h3>Honest about the limits</h3>Websites keep changing, and we don’t claim to remove every ad. On Windows, web pages are shown by a Microsoft component; the privacy policy lists where it connects on its own.</li>
+    </ul>
+  </div>
 </section>
 
-<section id="changes" class="band">
+<section class="log" id="changes">
   <div class="wrap">
     <h2>What’s new</h2>
-    <div class="changes" data-order><div data-os="mac"><h3>Mac 1.8.1</h3><p class="when"><time datetime="2026-12-23">2026-12-23</time></p><ul><li>The first public Mac version.</li><li>Tabs run along the top, with color-coded groups; important tabs can be pinned.</li><li>A new tab a site opens floats over the original page; close it and you’re back where you were.</li><li>The sidebar holds Bookmarks, Read Later and History; private browsing has its own window.</li><li>Widgets on the start page each open in their own window; Weather and Helper can also go on the desktop.</li></ul></div><div data-os="windows"><h3>Windows</h3><p class="when">Not released yet. Details of the first public version will appear here.</p></div></div>
+    <div data-order><div data-os="mac"><h3>Mac 1.8.1 <span class="when"><time datetime="2026-12-23">2026-12-23</time></span></h3><ul><li>The first public Mac version.</li><li>Tabs run along the top, with color-coded groups; important tabs can be pinned.</li><li>A new tab a site opens floats over the original page; close it and you’re back where you were.</li><li>The sidebar holds Bookmarks, Read Later and History; private browsing has its own window.</li><li>Widgets on the start page each open in their own window; Weather and Helper can also go on the desktop.</li></ul></div><div data-os="windows"><h3>Windows</h3><p>Not released yet. Details of the first public version will appear here.</p></div></div>
   </div>
 </section>
 
-<section id="features" class="wrap">
-  <h2>Fewer interruptions</h2>
-  <article class="feature">
-    <img src="img/en/shield.jpg" width="1440" height="900" loading="lazy" alt="The shield menu in the address bar, listing what is blocked on this site">
-    <div>
-      <h3>Something looks wrong? Let just that site through</h3>
-      <p>Click the shield in the address bar to turn off a type of blocking for this site only. Every other site stays as it was.</p>
-      <p>Cookie notices and “open in app” walls are closed for you, and “Accept all” is never pressed on your behalf.</p>
-    </div>
-  </article>
-  <article class="feature flip">
-    <img src="img/en/subpage.jpg" width="1440" height="900" loading="lazy" alt="A newly opened page floating over the original page">
-    <div>
-      <h3>Close it and you’re back where you were</h3>
-      <p>A tab the site opens floats over the original page and keeps you signed in. Close it, and the original page hasn’t moved.</p>
-    </div>
-  </article>
-  <article class="feature">
-    <img src="img/en/reader.jpg" width="1440" height="900" loading="lazy" alt="The Reader showing an article as one clean column">
-    <div>
-      <h3>Long reads, just the article</h3>
-      <p>The Reader sets the article in a single column with adjustable text size. For multi-page articles, one click brings in the next page.</p>
-    </div>
-  </article>
-</section>
-
-<section id="privacy" class="night">
-  <div class="wrap">
-    <h2>We can’t see what you browse</h2>
-    <ul>
-      <li><b>Your browsing stays yours</b>We don’t receive your history, searches or bookmarks. In versions with Auto Sync, it is off by default; if you turn it on, data is encrypted on your computer before upload, so we cannot open it.</li>
-      <li><b>No ads or analytics inside</b>The app itself shows no ads and doesn’t track how you use it.</li>
-      <li><b>Honest about the limits</b>Websites keep changing, and we don’t claim to remove every ad. On Windows, web pages are shown by a Microsoft component; the privacy policy lists where it connects on its own.</li>
-    </ul>
-    <p><a href="/mac.en">Mac privacy policy</a><a href="/windows.en">Windows privacy policy</a></p>
-  </div>
+<section class="phone">
+  <div class="wrap"><img src="img/icon.png" alt="" width="180" height="180"><h2>Phone and tablet</h2>
+    <p><a class="btn alt" href="https://apps.apple.com/us/app/id6801748724">iPhone and iPad</a><a class="btn alt" href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></p></div>
 </section>
 </main>
 
 <footer class="wrap">
-  <p><span>Phone and tablet</span><a href="https://apps.apple.com/us/app/id6801748724">iPhone and iPad</a><a href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></p>
-  <p><span>Need help?</span><a href="/support">Support page (Traditional Chinese)</a><a href="mailto:vigatamala@link2us.link">vigatamala@link2us.link</a></p>
-  <p class="small">© 2026 Su Shih-neng. Mac, macOS and Mac App Store are trademarks of Apple Inc. Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
+  <p><b>Need help?</b><a href="/support">Support page (Traditional Chinese)</a><a href="mailto:vigatamala@link2us.link">vigatamala@link2us.link</a></p>
+  <p>© 2026 Su Shih-neng. Mac, macOS and Mac App Store are trademarks of Apple Inc. Windows and Microsoft Store are trademarks of the Microsoft group of companies.</p>
 </footer>
 <script>
 // 用 Windows 的人先看到 Windows。只在這一頁判斷，不送出任何東西。
-if (/Windows NT/.test(navigator.userAgent))
+if (/Windows NT/.test(navigator.userAgent)) {
   for (const row of document.querySelectorAll('[data-order]')) row.prepend(row.querySelector('[data-os=windows]'));
+  document.querySelector('[name=os][value=windows]').checked = true;
+}
+// 語言選單：點旁邊或按 Esc 收起來。
+const langs = document.querySelector('.langs');
+addEventListener('click', e => { if (!langs.contains(e.target)) langs.open = false; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && langs.open) { langs.open = false; langs.firstElementChild.focus(); } });
 </script>
 </body>
 </html>

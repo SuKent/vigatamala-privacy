@@ -8,90 +8,90 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://privacy.link2us.link/download/"><link rel="alternate" hreflang="zh-Hans" href="https://privacy.link2us.link/download/zh-Hans"><link rel="alternate" hreflang="en" href="https://privacy.link2us.link/download/en"><link rel="alternate" hreflang="ja" href="https://privacy.link2us.link/download/ja"><link rel="alternate" hreflang="ko" href="https://privacy.link2us.link/download/ko">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/ja.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"VGM Serif";font-weight:700;font-display:swap;src:url("fonts/ja.woff2") format("woff2")}</style>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
 <header class="wrap">
-  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="72" height="72">Vigatamala</a>
+  <a class="logo" href="#top"><img src="img/icon.png" alt="" width="180" height="180">Vigatamala</a>
   <nav aria-label="このページ">
-    <a href="#download">ダウンロード</a><a href="#changes">更新内容</a><a href="#features">機能</a><a href="#privacy">プライバシー</a>
+    <a href="#download">ダウンロード</a><a href="#features">機能</a><a href="#privacy">プライバシー</a><a href="#changes">更新内容</a>
   </nav>
-  <nav class="langs" aria-label="言語"><a href="./" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="en.html" lang="en" hreflang="en">English</a><a href="ja.html" lang="ja" hreflang="ja" aria-current=page>日本語</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a></nav>
+  <details class="langs"><summary aria-label="言語：日本語">日本語</summary><div><a href="./" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="en.html" lang="en" hreflang="en">English</a><a href="ko.html" lang="ko" hreflang="ko">한국어</a></div></details>
 </header>
 
-<main id="top">
+<main>
 <section class="hero">
   <div class="wrap">
-    <h1>ページを先に整えてから、<br>あなたに渡します。</h1>
-    <div>
-      <p class="lead">Vigatamala は Mac と Windows のためのプライバシーブラウザです。広告枠、トラッカー、迷惑なリダイレクトを、できるだけページが落ち着く前に止めます。すべての機能が無料。登録は不要です。</p>
-      <div class="actions" data-order><div data-os="mac"><a class="button" href="https://apps.apple.com/jp/app/id6801748724">Mac App Store で入手</a><span class="small"><a href="#changes">Mac 1.8.1</a> · <time datetime="2026-12-23">2026-12-23</time></span></div><div data-os="windows"><span class="button off">Windows 版は近日公開</span><span class="small">Windows 10 22H2 以降、64 ビット（x64）</span></div></div>
+    <h1><span>ページを先に整えてから、</span><span>あなたに渡します。</span></h1>
+    <p class="lead">Vigatamala は Mac と Windows のためのプライバシーブラウザです。広告枠、トラッカー、迷惑なリダイレクトを、できるだけページが落ち着く前に止めます。すべての機能が無料。登録は不要です。</p>
+    <div class="get" data-order><div data-os="mac"><a class="btn" href="https://apps.apple.com/jp/app/id6801748724">Mac App Store で入手</a><small><a href="#changes">Mac 1.8.1</a> · <time datetime="2026-12-23">2026-12-23</time></small></div><div data-os="windows"><span class="btn off">Windows 版は近日公開</span><small>Windows 10 22H2 以降、64 ビット（x64）</small></div></div>
+    <p class="mob">スマートフォンとタブレット<span><a href="https://apps.apple.com/jp/app/id6801748724">iPhone、iPad</a><a href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></span></p>
+  </div>
+  <img class="pic" src="img/taiwan.jpg" srcset="img/taiwan-small.jpg 1440w, img/taiwan.jpg 2880w" sizes="(max-width:760px) 770px, 100vw" width="2880" height="1235" fetchpriority="high" alt="玉山のそばを飛ぶヤマムスメの水彩画。日の出、台北101、高雄ポップミュージックセンター、淡江大橋、日月潭のラル島、国立故宮博物院、阿里山の神木と森林鉄道、ユリ、野いちご、ヒマワリが描かれている">
+</section>
+
+<section class="pick" id="download">
+  <div class="wrap">
+    <div class="top"><h2 id="choose">お使いのパソコンを選ぶ</h2><div class="seg" role="radiogroup" aria-labelledby="choose"><label><input type="radio" name="os" value="mac" autocomplete="off" checked>Mac</label><label><input type="radio" name="os" value="windows" autocomplete="off">Windows</label></div></div>
+    <div class="os-mac"><img class="shot" src="img/ja/mac.jpg" srcset="img/ja/mac-small.jpg 1160w, img/ja/mac.jpg 2320w" sizes="(max-width:1200px) calc(100vw - 40px), 1160px" width="2320" height="1450" alt="Mac 版のスタートページ。上にタブバー、下にウィジェット"><div class="spec"><dl><div><dt>バージョン</dt><dd>1.8.1</dd></div><div><dt>公開日</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd></div><div><dt>サイズ</dt><dd>37.3 MB</dd></div><div><dt>必要なもの</dt><dd>macOS 27 以降、Apple シリコン</dd></div><div><dt>価格</dt><dd>無料、アプリ内課金なし</dd></div></dl><a class="btn" href="https://apps.apple.com/jp/app/id6801748724">Mac App Store で入手</a></div></div><div class="os-windows"><img class="shot" src="img/ja/windows.jpg" width="1440" height="900" alt="Windows 版で Web ページを開いたところ。タブは 2 色のグループに分かれている"><div class="spec"><dl><div><dt>必要なもの</dt><dd>Windows 10 22H2 以降、64 ビット（x64）</dd></div><div><dt>価格</dt><dd>無料、アプリ内課金なし</dd></div></dl><p>公開前のテスト中です。まず Microsoft Store で公開します。</p></div></div>
+  </div>
+</section>
+
+<section class="feat" id="features">
+  <div class="wrap">
+    <h2>邪魔を減らす</h2>
+    <article class="big">
+      <div><h3>表示がおかしいサイトだけ、オフに</h3><p>アドレスバーのシールドから、このサイトだけブロック項目を個別にオフにできます。ほかのサイトはそのままです。</p><p>Cookie 通知と「アプリで開く」の勧誘は自動で閉じます。「すべて許可」を代わりに押すことはありません。</p></div>
+      <img class="shot" src="img/ja/shield.jpg" width="1440" height="900" loading="lazy" alt="アドレスバーのシールドメニュー。このサイトでオンになっているブロック項目が並ぶ">
+    </article>
+    <div class="two">
+      <article><img class="shot" src="img/ja/subpage.jpg" width="1440" height="900" loading="lazy" alt="新しく開いたページが元のページの上に重なっている"><h3>閉じれば、元の場所に</h3><p>サイトが開くタブは元のページの上に重なり、ログイン状態も元のタブと同じです。閉じると、元のページはそのまま残っています。</p></article>
+      <article><img class="shot" src="img/ja/reader.jpg" width="1440" height="900" loading="lazy" alt="リーダーが記事をすっきりした 1 段に組み直した画面"><h3>長い記事を、記事だけに</h3><p>リーダーが記事を 1 段に組み直します。文字サイズも変えられます。複数ページの記事は、ワンクリックで次のページへ続きます。</p></article>
     </div>
   </div>
-  <img class="taiwan" src="img/taiwan.jpg" srcset="img/taiwan-small.jpg 1440w, img/taiwan.jpg 2880w" sizes="(max-width:1100px) 100vw, max(1100px, min(100vw, 233vh - 816px))" width="2880" height="1235" fetchpriority="high" alt="玉山のそばを飛ぶヤマムスメの水彩画。日の出、台北101、高雄ポップミュージックセンター、淡江大橋、日月潭のラル島、国立故宮博物院、阿里山の神木と森林鉄道、ユリ、野いちご、ヒマワリが描かれている">
 </section>
 
-<section id="download" class="wrap">
-  <h2>お使いのパソコンを選ぶ</h2>
-  <div class="platforms" data-order><article class="platform" data-os="mac"><img src="img/ja/mac.jpg" alt="Mac 版のスタートページ。上にタブバー、下にウィジェット"><div><h3>Mac</h3><dl><dt>バージョン</dt><dd>1.8.1</dd><dt>公開日</dt><dd><time datetime="2026-12-23">2026-12-23</time></dd><dt>サイズ</dt><dd>37.3 MB</dd><dt>必要なもの</dt><dd>macOS 27 以降、Apple シリコン</dd><dt>価格</dt><dd>無料、アプリ内課金なし</dd></dl><a class="button" href="https://apps.apple.com/jp/app/id6801748724">Mac App Store で入手</a></div></article><article class="platform" data-os="windows"><img src="img/ja/windows.jpg" alt="Windows 版で Web ページを開いたところ。タブは 2 色のグループに分かれている"><div><h3>Windows</h3><dl><dt>必要なもの</dt><dd>Windows 10 22H2 以降、64 ビット（x64）</dd><dt>価格</dt><dd>無料、アプリ内課金なし</dd></dl><p>公開前のテスト中です。まず Microsoft Store で公開します。</p></div></article></div>
+<section class="priv" id="privacy">
+  <div class="wrap">
+    <div><h2>あなたが何を見ているか、当方には見えません</h2><p class="links"><a href="/mac.ja">Mac 版プライバシーポリシー</a><a href="/windows.ja">Windows 版プライバシーポリシー</a></p></div>
+    <ul>
+      <li><h3>閲覧データは当方に届きません</h3>閲覧履歴、検索、ブックマークが当方に送られることはありません。自動同期のあるバージョンでも最初はオフです。オンにした場合も、パソコン上で暗号化してから送信するため、当方は開けません。</li>
+      <li><h3>広告も分析の部品もありません</h3>アプリ自体が広告を出すことも、使い方を集計することもありません。</li>
+      <li><h3>できないことも、お伝えします</h3>サイトは変わり続けるため、すべての広告を消せるとは言いません。Windows の Web 表示には Microsoft のコンポーネントを使っています。それが独自に接続する先は、プライバシーポリシーに書いています。</li>
+    </ul>
+  </div>
 </section>
 
-<section id="changes" class="band">
+<section class="log" id="changes">
   <div class="wrap">
     <h2>更新内容</h2>
-    <div class="changes" data-order><div data-os="mac"><h3>Mac 1.8.1</h3><p class="when"><time datetime="2026-12-23">2026-12-23</time></p><ul><li>最初に公開した Mac 版です。</li><li>タブバーは上部に。タブグループは色で分かれ、大事なタブはピン留めできます。</li><li>サイトが開く新しいタブは元のページの上に重なり、閉じれば元の場所に戻ります。</li><li>サイドバーにはブックマーク、あとで読む、履歴。プライベートウインドウは別に開きます。</li><li>スタートページのウィジェットはそれぞれのウインドウで開き、天気と生活メモはデスクトップにも置けます。</li></ul></div><div data-os="windows"><h3>Windows</h3><p class="when">まだ公開していません。最初の公開バージョンの内容はここに掲載します。</p></div></div>
+    <div data-order><div data-os="mac"><h3>Mac 1.8.1 <span class="when"><time datetime="2026-12-23">2026-12-23</time></span></h3><ul><li>最初に公開した Mac 版です。</li><li>タブバーは上部に。タブグループは色で分かれ、大事なタブはピン留めできます。</li><li>サイトが開く新しいタブは元のページの上に重なり、閉じれば元の場所に戻ります。</li><li>サイドバーにはブックマーク、あとで読む、履歴。プライベートウインドウは別に開きます。</li><li>スタートページのウィジェットはそれぞれのウインドウで開き、天気と生活メモはデスクトップにも置けます。</li></ul></div><div data-os="windows"><h3>Windows</h3><p>まだ公開していません。最初の公開バージョンの内容はここに掲載します。</p></div></div>
   </div>
 </section>
 
-<section id="features" class="wrap">
-  <h2>邪魔を減らす</h2>
-  <article class="feature">
-    <img src="img/ja/shield.jpg" width="1440" height="900" loading="lazy" alt="アドレスバーのシールドメニュー。このサイトでオンになっているブロック項目が並ぶ">
-    <div>
-      <h3>表示がおかしいサイトだけ、オフに</h3>
-      <p>アドレスバーのシールドから、このサイトだけブロック項目を個別にオフにできます。ほかのサイトはそのままです。</p>
-      <p>Cookie 通知と「アプリで開く」の勧誘は自動で閉じます。「すべて許可」を代わりに押すことはありません。</p>
-    </div>
-  </article>
-  <article class="feature flip">
-    <img src="img/ja/subpage.jpg" width="1440" height="900" loading="lazy" alt="新しく開いたページが元のページの上に重なっている">
-    <div>
-      <h3>閉じれば、元の場所に</h3>
-      <p>サイトが開くタブは元のページの上に重なり、ログイン状態も元のタブと同じです。閉じると、元のページはそのまま残っています。</p>
-    </div>
-  </article>
-  <article class="feature">
-    <img src="img/ja/reader.jpg" width="1440" height="900" loading="lazy" alt="リーダーが記事をすっきりした 1 段に組み直した画面">
-    <div>
-      <h3>長い記事を、記事だけに</h3>
-      <p>リーダーが記事を 1 段に組み直します。文字サイズも変えられます。複数ページの記事は、ワンクリックで次のページへ続きます。</p>
-    </div>
-  </article>
-</section>
-
-<section id="privacy" class="night">
-  <div class="wrap">
-    <h2>あなたが何を見ているか、当方には見えません</h2>
-    <ul>
-      <li><b>閲覧データは当方に届きません</b>閲覧履歴、検索、ブックマークが当方に送られることはありません。自動同期のあるバージョンでも最初はオフです。オンにした場合も、パソコン上で暗号化してから送信するため、当方は開けません。</li>
-      <li><b>広告も分析の部品もありません</b>アプリ自体が広告を出すことも、使い方を集計することもありません。</li>
-      <li><b>できないことも、お伝えします</b>サイトは変わり続けるため、すべての広告を消せるとは言いません。Windows の Web 表示には Microsoft のコンポーネントを使っています。それが独自に接続する先は、プライバシーポリシーに書いています。</li>
-    </ul>
-    <p><a href="/mac.ja">Mac 版プライバシーポリシー</a><a href="/windows.ja">Windows 版プライバシーポリシー</a></p>
-  </div>
+<section class="phone">
+  <div class="wrap"><img src="img/icon.png" alt="" width="180" height="180"><h2>スマートフォンとタブレット</h2>
+    <p><a class="btn alt" href="https://apps.apple.com/jp/app/id6801748724">iPhone、iPad</a><a class="btn alt" href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></p></div>
 </section>
 </main>
 
 <footer class="wrap">
-  <p><span>スマートフォンとタブレット</span><a href="https://apps.apple.com/jp/app/id6801748724">iPhone、iPad</a><a href="https://play.google.com/store/apps/details?id=com.sanlong.vigatamala">Android</a></p>
-  <p><span>お問い合わせ</span><a href="/support">サポート（中国語・繁体字）</a><a href="mailto:vigatamala@link2us.link">vigatamala@link2us.link</a></p>
-  <p class="small">© 2026 Su Shih-neng. Mac、macOS、Mac App Store は Apple Inc. の商標です。Windows、Microsoft Store は Microsoft グループの商標です。</p>
+  <p><b>お問い合わせ</b><a href="/support">サポート（中国語・繁体字）</a><a href="mailto:vigatamala@link2us.link">vigatamala@link2us.link</a></p>
+  <p>© 2026 Su Shih-neng. Mac、macOS、Mac App Store は Apple Inc. の商標です。Windows、Microsoft Store は Microsoft グループの商標です。</p>
 </footer>
 <script>
 // 用 Windows 的人先看到 Windows。只在這一頁判斷，不送出任何東西。
-if (/Windows NT/.test(navigator.userAgent))
+if (/Windows NT/.test(navigator.userAgent)) {
   for (const row of document.querySelectorAll('[data-order]')) row.prepend(row.querySelector('[data-os=windows]'));
+  document.querySelector('[name=os][value=windows]').checked = true;
+}
+// 語言選單：點旁邊或按 Esc 收起來。
+const langs = document.querySelector('.langs');
+addEventListener('click', e => { if (!langs.contains(e.target)) langs.open = false; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && langs.open) { langs.open = false; langs.firstElementChild.focus(); } });
 </script>
 </body>
 </html>
