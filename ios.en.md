@@ -587,7 +587,7 @@ Vigatamala is a content-blocking browser. To achieve that blocking, we:
 **Except for the User-Agent, every one of these can be turned off globally**, and
 most can additionally be turned off per site from the shield menu (blocking,
 tracker blocking, cosmetic cleanup, anti-hijacking, fingerprint protection,
-HTTPS-only, cookie banners, night mode, desktop mode). Two exceptions, stated
+HTTPS-only, cookie banners, night mode, desktop mode). Three exceptions, stated
 plainly:
 
 - **The User-Agent has no off switch.** The app always identifies itself as
@@ -602,6 +602,7 @@ plainly:
   the `Sec-GPC` header can only be attached to main-frame requests the app itself
   issues, because iOS's web engine offers no way to add headers to a page's own
   subresource requests; `navigator.globalPrivacyControl` applies to the whole page.
+- **If an address you type does not open, the app tries the same address with `www.` added; there is no switch for this.** It applies only to addresses you type in the address bar yourself: when the host cannot be found, refuses the connection, or has a problem with its security certificate, the app connects to the same address with `www.` in front of the host (keeping the path and query string), and shows an error page only if that fails too. Tap the address bar to see which one you are on (`www.` is normally not shown). Links on web pages, bookmarks, history, and links handed over by other apps always go to the original address.
 
 **Exception:** the official map screen used for screenshots in Crisis Prep (section 3, item (18)) is not a tab; none of the above applies there, and the User-Agent is WKWebView's default string (which, as explained above, reveals more than the Safari-matching string).
 
