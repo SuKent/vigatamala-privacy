@@ -17,7 +17,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,3.6vw,44px);line-height:1.25}
 h3{font-size:clamp(22px,2vw,26px);line-height:1.4}
 p,ul,dl,dd{margin:0}
-.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+/* 手機橫放時橫幅與底色鋪到螢幕邊緣（template 的 viewport-fit=cover），字自己避開瀏海那兩邊 */
+.wrap{width:min(1160px,100% - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border-radius:14px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 a.btn:hover{background:#143f9e}
 .btn.off{background:var(--pale);color:var(--soft)}
@@ -53,7 +54,14 @@ h1 span{display:inline-block}
 .get .btn{width:100%}
 .mob{display:none}
 /* 橫幅鋪滿整個寬度，上緣淡入白底。原圖 2880 寬。 */
-.pic{margin-top:clamp(-56px,-4vw,-16px);width:100%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
+.view{position:relative;margin-top:clamp(-56px,-4vw,-16px)}
+.bar{display:none}
+/* 藍鵲是單獨一層，疊在風景上（位置照原圖），會順著風微微上下；動作在 template.html 的程式裡，這裡是開不了 WebGL 時的退路 */
+.scene{position:relative}
+.jay{position:absolute;left:54.92%;top:7.03%;width:26.12%;height:auto;aspect-ratio:780/500;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){img.jay{animation:glide 4.2s ease-in-out infinite alternate}}
+@keyframes glide{to{transform:translate(.6%,-4.5%) rotate(.8deg)}}
+.pic{width:100%;-webkit-mask:linear-gradient(#0000,#000 26%);mask:linear-gradient(#0000,#000 26%)}
 
 .pick{background:var(--pale);padding-block:clamp(52px,7vw,96px)}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
@@ -104,7 +112,7 @@ dd{font-weight:600;line-height:1.5;text-wrap:balance}
 .phone img{width:72px}
 .phone h2{font-size:30px;margin-right:auto}
 .phone p{display:flex;flex-wrap:wrap;gap:12px}
-footer{padding-block:34px 44px;font-size:15px;color:var(--soft)}
+footer{padding-block:34px calc(44px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--soft)}
 footer p+p{margin-top:12px;font-size:14px}
 footer b{color:var(--ink);margin-right:14px}
 footer a{display:inline-block;padding:8px 0;margin-right:18px;color:var(--blue)}
@@ -113,7 +121,14 @@ footer a{display:inline-block;padding:8px 0;margin-right:18px;color:var(--blue)}
 header{flex-wrap:wrap}
 nav{order:3;width:100%;justify-content:space-between;gap:4px 8px}
 .hero{padding-top:14px}
-.pic{height:330px;object-fit:cover;object-position:62% 50%;margin-top:-8px}
+/* 高度固定，圖比螢幕寬，手指左右滑看整張（使用者 2026-12-30）；.bar 是「還有、現在在哪一段」 */
+.view{margin-top:-8px}
+.pan{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.pan::-webkit-scrollbar{display:none}
+.scene{width:max-content;min-width:100%}
+.pic{width:auto;min-width:100%;max-width:none;height:330px;object-fit:cover}
+.bar:not([hidden]){display:block;position:absolute;left:50%;bottom:14px;width:72px;height:6px;margin-left:-36px;border-radius:9px;background:#fffd;box-shadow:0 1px 5px #0b1c3f33;overflow:hidden;pointer-events:none}
+.bar::after{content:"";position:absolute;inset-block:0;left:calc(var(--at,0)*100%);width:calc(var(--see,.5)*100%);border-radius:9px;background:var(--blue)}
 .mob{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;margin-top:20px;font-size:15px;color:var(--soft)}
 .mob span{display:flex;gap:14px}
 .mob a{padding:10px 0;color:var(--blue)}
