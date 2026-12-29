@@ -1,0 +1,97 @@
+# 不讓 Cloudflare 在網頁裡自動插入統計程式(static.cloudflareinsights.com):回應帶 no-transform,它就不改內容。
+# 官方說明:https://developers.cloudflare.com/web-analytics/faq/
+# 只寫網頁的網址,一個一個列;不要改成 /*:rules/ 底下有 8 MB 的規則檔(App 會來下載),帶了 no-transform 就不壓縮。
+# 新增網頁時在這裡加一段。忘了加也不會有統計:每一頁自己的 Content-Security-Policy 會擋。
+
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/support
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ios.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/android.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/mac.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/windows.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt-rules.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules.zh-Hant
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules.zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules.en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules.ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/rules.ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/download/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/download/zh-Hans
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/download/en
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/download/ja
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/download/ko
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/civil/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/sync-delete/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ptt/lottery/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
