@@ -11,6 +11,8 @@
 | **iOS App** | 隱私權政策 (Privacy Policy) | 說明 iOS 應用程式之資料收集、權限使用與隱私保護原則 | [閱讀條款](/ios) |
 | **Android App** | 隱私權政策 (Privacy Policy) | 說明 Android 應用程式之資料收集、權限使用與隱私保護原則 | [閱讀條款](/android) |
 | **Mac App** | 隱私權政策 (Privacy Policy) | 說明 Mac 應用程式之資料收集、權限使用與隱私保護原則 | [閱讀條款](/mac) |
+| **Windows App** | 隱私權政策 (Privacy Policy) | 說明 Windows 應用程式之資料收集、權限使用與隱私保護原則 | [閱讀條款](/windows) |
+| **PTT 小工具** | 發文規範 (Posting rules) | 說明在 PTT 小工具裡推文、發文的規範，以及怎麼檢舉 | [閱讀條款](/ptt-rules) |
 | **通用說明** | 服務支援與反饋 | 關於功能問題回報與隱私相關諮詢 | [查看說明](/support) |
 
 ---
