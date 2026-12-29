@@ -2,6 +2,9 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
+  <!-- Cloudflare 會在每一頁自動插入統計程式(static.cloudflareinsights.com),這一行把它擋掉。不要放寬 script-src。
+       改了下面那一段 <script> 的任何一個字,sha256 要重算,不然整頁停在「載入中」(瀏覽器的主控台會印出正確的值)。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://cdnjs.cloudflare.com/ajax/libs/marked/ https://cdnjs.cloudflare.com/ajax/libs/highlight.js/ 'sha256-d09qnpEDDRnuWOElKz+X8frJfbzbMC3tN+e1bAbh4JI='; style-src https://cdnjs.cloudflare.com/ajax/libs/ 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>載入中...</title>
   
